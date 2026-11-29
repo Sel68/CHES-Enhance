@@ -1,0 +1,32 @@
+{
+  "device": "[CpuDevice(id=0)]",
+  "jax": "0.6.2",
+  "agents": 36,
+  "envs": 8,
+  "batch": 256,
+  "width": 64,
+  "buffer": 32000,
+  "segment_env_steps": 50,
+  "updates_per_segment": 8,
+  "learn_start_for_benchmark": 40,
+  "segments_seconds": [
+    47.19075047702063,
+    36.68886484601535,
+    35.82665195903974
+  ],
+  "notes": "Full-shaped 36-agent training segment; environments reset each 50 steps. Extrapolation excludes initial compilation, validation, evaluation and plotting.",
+  "steady_segment_seconds": 36.25775840252754,
+  "extrapolated_training_hours": 40.2863982250306,
+  "cpu_model": "Intel Core i3-1315U",
+  "installed_ram_approx_gb": 16,
+  "full_run_agents": 36,
+  "full_run_episodes_per_agent": 800,
+  "full_run_iterations": 100,
+  "segments_per_full_iteration": 40,
+  "planning_range_hours": [
+    45,
+    60
+  ],
+  "measurement_scope": "Three short, full-shaped CPU training segments, including two warmed timings; not a completed end-to-end run.",
+  "caveats": "Environment resets every 50 tasks and warmup is shortened to enable learning immediately; 40.29 hours is a compute-throughput extrapolation. Full-length rollout compilation, validation, evaluation, thermal throttling and other applications can change total time."
+}

@@ -38,6 +38,74 @@ Training prints one line per iteration (episodes done, s/it, elapsed, **ETA**, t
 hit rate, critic loss, temperature, entropy) and a validation table (agent vs Greedy_latency) every
 `--eval_every` iterations; the same lines go to `<out>/progress.log`.
 
+## Inference Studio
+
+A minimal local dashboard for exploring the learned scheduler and running fresh inference:
+
+```bash
+python3 inference.py                         # open http://127.0.0.1:8080
+python3 inference.py --port 8090 --device gpu
+python3 inference.py --outputs outputs --data data --device cpu
+```
+
+The workspace focuses on the **report model** (`outputs/run`) and **one early snapshot**
+from the same experiment. Select a scheduling method, eviction strategy (**LRU, LFU,
+FIFO, GDSF**), and disk size (**tight, medium, large**). The interface includes an
+interactive cluster map, playback controls, node cache inspection, latency and workload
+charts, a filterable decision log, baseline selection, session history, and JSON/CSV exports.
+The layout adapts to desktop, tablet, and mobile screens. It uses local assets and the
+Python standard library for serving; no frontend build or additional web framework is required.
+
+- **Recorded replay** works immediately with the committed `outputs/run/replays` files,
+  even without JAX. These are recorded model decisions on test trace 0, using the first
+  model seed and the best validation checkpoint. Summary metrics cover the full replay;
+  the map, node inspector, workload bars, and decision log follow the timeline.
+- **Live inference** runs the actual JAX simulator. The learned policy loads the selected
+  strategy, disk size, seed, and best validation actor from `outputs/run/models.pkl`. These large
+  checkpoint files are Git-ignored and **are not included in this checkout**. Restore the
+  original checkpoint to enable fresh learned inference. The interface
+  disables unavailable selections; it never substitutes random weights for a learned model.
+  The five heuristic schedulers can run fresh traces without a checkpoint. The studio
+  performs inference only; it never trains or updates a model.
+- **Decision focus** reveals one assignment at a time, with its destination, cache outcome,
+  latency, deadline outcome, and evictions. Previous/next arrows and the decision slider
+  inspect individual requests, including requests arriving in the same simulation slot.
+  **0.25×, 0.5×, 1×, 2×, and 4×** speeds are available; the default is **0.5×**.
+  In focus mode, 1× is one decision per second. **Cluster flow** uses the simulation clock
+  at one slot per second for 1× and shows at most six recent paths.
+- **Model progress** compares just two saved validation stages: **40 and 800 episodes**,
+  averaged across the same three seeds and eight validation traces. Early weights and task
+  replays were not retained, so this stage is shown as saved metrics. A separate table shows
+  the report's held-out test results for CHES and all five comparison methods. The report
+  uses best validation checkpoints; the final-stage validation measurement is at episode 800.
+- **Test data** generates reproducible small workloads on the report's existing world.
+  Choose balanced, cache reuse, GPU bursts, or CPU only, then adjust the request count
+  (**5–500**), seed, arrival rate, and deadline window. Three one-click examples are provided.
+  Inspect the arrival chart and request table, export JSON/CSV, or **Use in inference** to
+  schedule exactly those requests. Changing generator controls marks the preview stale
+  until regenerated. Generated data is kept in bounded server memory and expires on restart;
+  downloads preserve a copy. These exploratory workloads are separate from the report benchmark.
+  When learned weights are missing, loading custom data visibly selects Greedy latency;
+  choose any other heuristic before running if desired.
+- **Advanced settings** select the model seed, test/validation split,
+  trace index, and task limit. When saved datasets are absent, traces are regenerated
+  deterministically from the run's original configuration and split/index seed.
+  An explicit `--data` directory must contain a matching saved dataset.
+- **Baseline comparison** can use Greedy latency, image priority, least load, greedy
+  resources, or random, on the same trace, strategy, and disk size. Fresh execution time
+  includes JAX compilation; the first run can take longer.
+
+The server binds to localhost by default and runs one live inference job at a time.
+Only use trusted local `models.pkl` files produced by this project's training pipeline.
+Use **Ctrl+C** to stop the studio. Verify the studio and simulator with:
+
+```bash
+python3 -m pytest -q test_inference.py test_studio_data.py test_core.py
+```
+
+After updating the studio, restart an existing `inference.py` server and refresh the browser
+to load the new API endpoints. If the port is occupied, use a different `--port`.
+
 ## What was rebuilt, and why
 
 The previous attempt in this folder (Python event simulator + JAX agent) needed ~38 s per training

@@ -1,0 +1,26 @@
+CPU benchmark: 36 agents, 8 envs, width64, batch256, replay32000; 50-step segment + 8 updates.
+The segment resets environments; it measures steady compute throughput, not learning quality.
+Initialized; starting first compiled training segment.
+Segment 1: 47.191 s; mean critic_loss=0.5722
+Segment 2: 36.689 s; mean critic_loss=0.4390
+Segment 3: 35.827 s; mean critic_loss=0.3552
+{
+  "device": "[CpuDevice(id=0)]",
+  "jax": "0.6.2",
+  "agents": 36,
+  "envs": 8,
+  "batch": 256,
+  "width": 64,
+  "buffer": 32000,
+  "segment_env_steps": 50,
+  "updates_per_segment": 8,
+  "learn_start_for_benchmark": 40,
+  "segments_seconds": [
+    47.19075047702063,
+    36.68886484601535,
+    35.82665195903974
+  ],
+  "notes": "Full-shaped 36-agent training segment; environments reset each 50 steps. Extrapolation excludes initial compilation, validation, evaluation and plotting.",
+  "steady_segment_seconds": 36.25775840252754,
+  "extrapolated_training_hours": 40.2863982250306
+}

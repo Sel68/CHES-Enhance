@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>CHES — Inference Studio</title>
+  <meta name="description" content="Explore learned edge scheduling, compare strategies, and inspect every inference decision.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/generator.css">
+  <script src="/app.js" defer></script>
+  <script src="/generator.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 6-10 6L2 9Zm-9 10 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></symbol>
+  </svg>
+
+  <aside class="rail" aria-label="Application navigation">
+    <a class="brand-mark" href="/" aria-label="CHES home"><span></span><span></span><span></span><span></span></a>
+    <div class="rail-links">
+      <button class="rail-button active" title="Inference workspace" aria-label="Inference workspace" id="workspace-nav"><svg><use href="#i-grid"/></svg></button>
+      <button class="rail-button" title="Session history" aria-label="Session history" id="history-nav"><svg><use href="#i-clock"/></svg><span class="history-dot" hidden></span></button>
+      <button class="rail-button" title="Model details" aria-label="Model details" id="model-nav"><svg><use href="#i-layers"/></svg></button>
+    </div>
+    <button class="rail-button rail-bottom" title="About this studio" aria-label="About this studio" id="about-nav"><svg><use href="#i-info"/></svg></button>
+    <div class="rail-version">v1.0</div>
+  </aside>
+
+  <div class="application">
+    <header class="topbar">
+      <div class="wordmark">CHES<span class="wordmark-divider">/</span><span class="product-name">Inference Studio</span><span class="beta-badge">LAB</span></div>
+      <div class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-status">Connecting</span><span class="connection-divider"></span><span class="mono" id="device-label">LOCAL</span></div>
+    </header>
+
+    <div class="layout">
+      <aside class="configuration" aria-label="Inference configuration">
+        <div class="config-heading"><span class="eyebrow">WORKSPACE</span><h2>Configuration</h2><p>A different strategy. A new perspective.</p><button type="button" class="config-toggle" id="configuration-toggle" aria-controls="configuration-form" aria-expanded="false"><span>Show controls</span><svg><use href="#i-chevron"/></svg></button></div>
+        <form id="configuration-form">
+          <select id="run-select" aria-label="Report experiment" hidden disabled><option>Loading report model…</option></select>
+          <div class="field"><label for="model-stage">RL model <span class="field-hint">01</span></label><select id="model-stage"><option value="best">Report model · best checkpoint</option><option value="early">Early model · 40 episodes</option></select><div class="run-meta" id="run-meta">Discovering local artifacts</div></div>
+          <div class="field"><label for="method-select">Scheduling model <span class="field-hint">02</span></label><select id="method-select" disabled><option>CHES · learned policy</option></select><div class="architecture" id="architecture"><svg><use href="#i-chip"/></svg><span>CNN + GRU · Discrete SAC</span></div></div>
+
+          <fieldset class="field"><legend>Eviction strategy <span class="field-hint">03</span></legend><div class="strategy-grid" id="strategy-options">
+            <label class="strategy-option"><input type="radio" name="policy" value="LRU" checked><span><strong>LRU</strong><small>Recency</small></span></label>
+            <label class="strategy-option"><input type="radio" name="policy" value="LFU"><span><strong>LFU</strong><small>Frequency</small></span></label>
+            <label class="strategy-option"><input type="radio" name="policy" value="FIFO"><span><strong>FIFO</strong><small>Arrival</small></span></label>
+            <label class="strategy-option"><input type="radio" name="policy" value="GDSF"><span><strong>GDSF</strong><small>Cost aware</small></span></label>
+          </div><p class="field-description" id="strategy-description">Evict the least recently used image.</p></fieldset>
+
+          <fieldset class="field size-field"><legend>Disk size <span class="field-hint">04</span></legend><div class="segmented" id="disk-options">
+            <label><input type="radio" name="disk" value="tight" checked><span>Tight</span></label>
+            <label><input type="radio" name="disk" value="medium"><span>Medium</span></label>
+            <label><input type="radio" name="disk" value="large"><span>Large</span></label>
+          </div><div class="capacity-description"><span id="capacity-label">5% of image catalog</span><strong class="mono" id="capacity-value">— GB / node</strong></div><div class="capacity-track"><span id="capacity-fill"></span></div></fieldset>
+
+          <div class="config-divider"></div>
+          <fieldset class="field" id="source-field"><legend>Execution</legend><div class="segmented source-options"><label><input type="radio" name="source" value="replay" checked><span>Recorded replay</span></label><label><input type="radio" name="source" value="live"><span>Live inference</span></label></div><p class="field-description" id="source-description">Explore a recorded run of the trained model.</p></fieldset>
+          <div class="workload-selection" id="generated-workload" hidden><span class="eyebrow">GENERATED TEST DATA</span><strong id="generated-workload-name"></strong><span id="generated-workload-summary"></span><button type="button" class="text-button" id="clear-workload">Use original test traces <svg><use href="#i-close"/></svg></button></div>
+
+          <details class="advanced" id="advanced-details"><summary>Advanced settings <svg><use href="#i-chevron"/></svg></summary>
+            <div class="advanced-content"><select id="checkpoint-select" aria-label="Checkpoint" hidden><option value="best">Best validation</option></select>
+            <div class="two-fields"><div class="field"><label for="seed-select">Model seed</label><select id="seed-select"><option value="0">Seed 0</option></select></div><div class="field"><label for="split-select">Dataset</label><select id="split-select"><option value="test">Test</option><option value="val">Validation</option></select></div></div>
+            <div class="two-fields"><div class="field"><label for="trace-input">Trace index</label><input type="number" id="trace-input" min="0" max="9999" step="1" value="0" required></div><div class="field"><label for="tasks-input">Task limit</label><input type="number" id="tasks-input" min="1" max="5000" step="1" value="2000" required></div></div>
+            <p class="field-description" id="advanced-description">Recorded runs use test trace 0 and the first model seed.</p></div>
+          </details>
+          <label class="toggle-row"><span><strong>Compare to baseline</strong><small>Same requests, strategy, and disk</small></span><input type="checkbox" id="compare-toggle" checked><span class="toggle" aria-hidden="true"></span></label>
+          <div class="field baseline-field"><label for="baseline-select" class="sr-only">Comparison method</label><select id="baseline-select"><option value="Greedy_latency">Greedy latency</option><option value="Image_priority">Image priority</option><option value="Least_load">Least load</option><option value="Greedy_resources">Greedy resources</option><option value="Random">Random</option></select></div>
+          <div class="availability" id="availability" role="status"><svg><use href="#i-info"/></svg><span>Checking model availability…</span></div>
+          <button type="submit" class="run-button" id="run-button" disabled aria-labelledby="run-label"><svg><use href="#i-play"/></svg><span id="run-label">Load replay</span><kbd aria-hidden="true">↵</kbd></button>
+          <div class="run-caption" id="run-caption">Reproducible decisions. Every time.</div>
+        </form>
+        <div class="sidebar-footer"><span class="tiny-grid">▦</span><span>Heterogeneous edge scheduling<br><strong>20 nodes. One intelligent system.</strong></span></div>
+      </aside>
+
+      <main class="workspace" id="main-content">
+        <div class="page-heading"><div><div class="eyebrow heading-eyebrow"><span class="blue-line"></span>THE INFERENCE WORKSPACE</div><h1>Intelligence, in motion<span>.</span></h1><p>Schedule. Observe. Understand every decision.</p></div><button class="button export-button" id="export-button" disabled><svg><use href="#i-download"/></svg>Export run</button></div>
+        <nav class="workspace-tabs" role="tablist" aria-label="Workspace views"><button id="inference-tab" role="tab" aria-selected="true" aria-controls="inference-view" data-view="inference">Inference</button><button id="progress-tab" role="tab" aria-selected="false" aria-controls="progress-view" tabindex="-1" data-view="progress">Model progress</button><button id="generator-tab" role="tab" aria-selected="false" aria-controls="generator-view" tabindex="-1" data-view="generator">Test data <span>NEW</span></button></nav>
+        <div id="inference-view" role="tabpanel" aria-labelledby="inference-tab">
+        <div class="result-bar"><div class="result-identity"><span class="live-indicator"></span><strong id="result-title">Preparing workspace</strong><span class="tag" id="result-mode">REPLAY</span><span id="pending-tag" class="pending-tag" hidden>Settings changed</span></div><span class="result-trace mono" id="result-trace">—</span></div>
+        <div class="notice" id="notice" role="status" hidden></div>
+        <div class="error-notice" id="error-notice" role="alert" hidden></div>
+
+        <section class="metrics" aria-label="Run metrics">
+          <article class="metric-card"><div class="metric-label">Average latency<svg><use href="#i-clock"/></svg></div><div class="metric-number"><span id="metric-latency">—</span><small>slots</small></div><div class="metric-foot" id="latency-foot">Waiting for a run</div><svg class="metric-spark" id="latency-spark" viewBox="0 0 100 35" aria-hidden="true"></svg></article>
+          <article class="metric-card"><div class="metric-label">Deadline met<svg><use href="#i-check"/></svg></div><div class="metric-number"><span id="metric-completion">—</span><small>%</small></div><div class="metric-foot" id="completion-foot">On-time task completion</div><div class="mini-progress"><span id="completion-progress"></span></div></article>
+          <article class="metric-card"><div class="metric-label">Cache hit rate<svg><use href="#i-layers"/></svg></div><div class="metric-number"><span id="metric-hit">—</span><small>%</small></div><div class="metric-foot" id="hit-foot">Images ready at admission</div><div class="mini-progress teal"><span id="hit-progress"></span></div></article>
+          <article class="metric-card"><div class="metric-label">Image evictions<svg><use href="#i-reset"/></svg></div><div class="metric-number"><span id="metric-evictions">—</span><small>images</small></div><div class="metric-foot" id="evictions-foot">Managing finite disk capacity</div><div class="eviction-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </section>
+
+        <section class="topology-panel panel" aria-labelledby="topology-title">
+          <div class="panel-heading"><div><h2 id="topology-title">Edge topology <span class="subtle-tag">SPATIAL VIEW</span></h2><p>Follow each placement, or watch the whole cluster</p></div><div class="topology-controls"><label><span class="sr-only">Visualization style</span><select id="playback-style" aria-label="Visualization style"><option value="focus" selected>Decision focus</option><option value="flow">Cluster flow</option></select></label><div class="topology-legend"><span><i class="legend-cpu"></i>CPU <b id="cpu-count">14</b></span><span><i class="legend-gpu"></i>GPU <b id="gpu-count">6</b></span></div></div></div>
+          <div class="topology-body"><div class="map-container"><div class="map-status"><span class="map-status-dot"></span><span id="map-status-label">RECORDED ENVIRONMENT</span></div><span class="map-coordinates mono">100 × 100 / EDGE REGION</span><svg id="topology" viewBox="0 0 760 350" role="group" aria-label="Interactive cluster topology. Select a node to inspect it."><defs><pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern><radialGradient id="map-glow"><stop offset="0" stop-color="#335a94" stop-opacity=".22"/><stop offset="1" stop-color="#142033" stop-opacity="0"/></radialGradient><filter id="node-glow"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="760" height="350" fill="url(#map-grid)"/><ellipse cx="380" cy="175" rx="380" ry="220" fill="url(#map-glow)"/><g id="network-links"></g><g id="task-paths"></g><g id="network-nodes"></g><text x="380" y="180" text-anchor="middle" class="map-empty" id="map-empty">Loading cluster…</text></svg><div class="map-bottom"><span><i class="blue-dot"></i>Scheduled task <i class="teal-dot"></i>Cache hit</span><span>SELECT A NODE TO INSPECT <svg><use href="#i-arrow"/></svg></span></div></div>
+          <aside class="node-inspector" aria-label="Node inspector"><div class="inspector-header"><span class="eyebrow" id="inspector-eyebrow">CLUSTER OVERVIEW</span><button class="text-button" id="clear-node" hidden>Clear</button></div><div class="inspector-title"><span class="inspector-icon" id="inspector-icon"><svg><use href="#i-chip"/></svg></span><div><h3 id="inspector-title">20 edge nodes</h3><p id="inspector-description">CPU + GPU fabric</p></div></div><div class="inspector-stats"><div><span>Active tasks</span><strong class="mono" id="inspector-active">—</strong></div><div><span>Resident images</span><strong class="mono" id="inspector-images">—</strong></div><div><span>Disk utilization</span><strong class="mono" id="inspector-disk">—</strong></div></div><div class="disk-blocks" id="disk-blocks" aria-label="Disk occupancy"></div><div class="inspector-note" id="inspector-note">Select a node to inspect its workload and image cache at this point in time.</div><div class="inspector-key"><span><i class="blue-dot"></i>Resident</span><span><i class="amber-dot"></i>Pulling</span></div></aside></div>
+          <div class="decision-spotlight" id="decision-spotlight" aria-label="Focused scheduling decision"><div><span class="eyebrow">CURRENT DECISION</span><strong id="focus-request">—</strong><span id="focus-detail">Step through assignments to see what happened.</span></div><div class="decision-route"><span id="focus-source">REQUEST</span><svg><use href="#i-arrow"/></svg><strong id="focus-node">—</strong><span id="focus-outcome" class="cache-badge">—</span></div><div class="step-buttons"><button id="previous-decision" class="icon-button" aria-label="Previous assignment" disabled><svg class="flipped"><use href="#i-chevron"/></svg></button><span id="focus-index" class="mono">0 / 0</span><button id="next-decision" class="icon-button" aria-label="Next assignment" disabled><svg><use href="#i-chevron"/></svg></button></div></div>
+          <div class="playback"><button class="play-control" id="play-button" aria-label="Play replay" disabled><svg><use href="#i-play"/></svg></button><button class="icon-button reset-control" id="reset-button" aria-label="Restart replay" disabled><svg><use href="#i-reset"/></svg></button><div class="timeline"><div class="timeline-labels"><span id="timeline-mode-label">DECISION TIMELINE</span><span class="mono"><strong id="current-slot">000</strong><span class="timeline-slash">/</span><span id="total-slots">000</span> slots</span></div><input type="range" id="timeline" min="0" max="100" value="0" step="1" aria-label="Simulation time" disabled></div><label class="speed-label"><span class="sr-only">Playback speed</span><select id="speed-select" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label><div class="task-counter mono"><span id="visible-tasks">0</span><small>tasks scheduled</small></div></div>
+          <div class="playback-explanation" id="playback-explanation">Decision focus reveals one assignment at a time. 1× = one decision per second. Use the arrows to inspect individual requests.</div>
+        </section>
+
+        <div class="chart-grid"><section class="panel latency-panel" aria-labelledby="latency-chart-title"><div class="panel-heading compact"><div><h2 id="latency-chart-title">Latency over time</h2><p>Rolling average · 50 requests</p></div><div class="chart-legend"><span><i class="blue-line-key"></i><span id="primary-legend">CHES</span></span><span id="baseline-legend"><i class="gray-line-key"></i>Greedy</span></div></div><div class="line-chart"><svg id="latency-chart" viewBox="0 0 640 160" role="img" aria-label="Average latency in slots over simulation time"></svg></div></section>
+        <section class="panel distribution-panel" aria-labelledby="distribution-title"><div class="panel-heading compact"><div><h2 id="distribution-title">Workload distribution</h2><p>Scheduled requests per node</p></div><span class="subtle-tag" id="task-count-tag">0 TASKS</span></div><div class="bar-chart"><svg id="workload-chart" viewBox="0 0 420 160" role="img" aria-label="Task placements by CPU and GPU node"></svg></div></section></div>
+
+        <section class="panel decisions-panel" aria-labelledby="decisions-title"><div class="panel-heading compact"><div class="decisions-title"><h2 id="decisions-title">Decision log</h2><span class="count-badge" id="decision-count">0</span><span id="node-filter-label" class="tag" hidden></span></div><div class="log-actions"><label><span class="sr-only">Filter decision outcomes</span><select id="outcome-filter" aria-label="Filter decision outcomes"><option value="all">All outcomes</option><option value="hit">Cache hit</option><option value="miss">Cold pull</option><option value="coalesced">Coalesced</option><option value="late">Deadline missed</option><option value="rejected">Rejected</option></select></label><button class="text-button" id="csv-button" disabled>Download CSV <svg><use href="#i-download"/></svg></button></div></div><div class="table-scroll"><table><thead><tr><th>REQUEST</th><th>SERVICE</th><th>PLACEMENT</th><th>CACHE</th><th>LATENCY</th><th>DEADLINE</th></tr></thead><tbody id="decision-rows"><tr><td colspan="6" class="table-empty">Your scheduling decisions will appear here.</td></tr></tbody></table></div><div class="table-footer"><span id="table-caption">Decisions appear as the timeline advances.</span><div class="pagination"><button class="icon-button" id="prev-page" aria-label="Previous decisions" disabled><svg class="flipped"><use href="#i-chevron"/></svg></button><span class="mono" id="page-label">1 / 1</span><button class="icon-button" id="next-page" aria-label="Next decisions" disabled><svg><use href="#i-chevron"/></svg></button></div></div></section>
+        <footer class="workspace-footer"><span><span class="status-dot"></span><span id="footer-provenance">Local inference. Transparent decisions.</span></span><span>CHES <span class="footer-times">×</span> SPATIOTEMPORAL LEARNING</span></footer>
+        </div>
+        <section id="progress-view" role="tabpanel" aria-labelledby="progress-tab" hidden></section>
+        <section id="generator-view" role="tabpanel" aria-labelledby="generator-tab" hidden></section>
+      </main>
+    </div>
+  </div>
+  <dialog id="info-dialog"><div class="dialog-heading"><div><div class="eyebrow" id="dialog-eyebrow">INFERENCE STUDIO</div><h2 id="dialog-title">Model details</h2></div><button class="icon-button" id="close-dialog" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button></div><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

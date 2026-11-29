@@ -1,0 +1,15 @@
+metric,units_direction,definition
+avg_latency,slots; lower,"Mean over all tasks, including rejected-task penalty: allowance + 5 slots. Not accepted-only latency."
+completion,fraction; higher,Fraction of all tasks finishing by deadline. A late completed task is not counted here; rejection is also a failure.
+hit_rate,fraction; higher,"Ready-image hits / all tasks. Joining an in-flight pull is coalescing, not a cache hit."
+evictions,images / trace; lower,"Count of removed images, not requests causing eviction. One pull can evict several images."
+avg_wait,slots; lower,"Image-ready wait averaged over all tasks; zero on rejection. Overlaps upload, so it is not additive with total latency."
+rejection,fraction; lower,Rejected tasks / all tasks; rejection is forced only when no feasible node exists.
+downloads,new pulls / trace; lower,New image downloads; coalesced requests do not start another download.
+dl_gb,model GB / trace; lower,"Total model image sizes pulled. Units are simulator units, not measured production network traffic."
+reward,scaled slack; higher,Mean (deadline allowance - latency) / 5. On the same traces this is an affine restatement of mean latency.
+latency_reduction_pct,relative percent; positive is better,100 * (baseline mean latency - RL mean latency) / baseline mean latency; ratio of means.
+ontime_gain_pp,percentage points; positive is better,100 * (RL completion fraction - baseline completion fraction). Different from relative percent.
+crossed_ci_*,percentile interval,"20,000 paired, crossed seed/trace bootstrap draws, random seed 20261118; pointwise 95%, not simultaneous."
+trace_only_ci_*,percentile interval,Paired trace resampling with the three trained agents held fixed; narrower scope than crossed intervals.
+trace_wins,count / 16,Number of traces on which RL mean over 3 seeds has lower latency than the same-trace baseline.

@@ -1,0 +1,10 @@
+folder,category,coverage,interpretation,source_files,source_size_mb
+outputs/run,Main test evidence,800 episodes; 36 agents; 16 test traces,Use for headline performance comparisons.,106,60.355656
+outputs/run_v1_ent0.3,Earlier training attempt,288 training episodes; last validation at 280; 3 seeds,"Validation only; gamma 0.98, entropy 0.3. No saved test results.",6,0.396241
+outputs/check_ent0.1,Entropy tuning check,240 episodes; 12 agents; 1 seed,gamma 0.98; entropy 0.1; older plain critic inferred from README.,6,0.130988
+outputs/check_decomp,Critic tuning check,240 episodes; 12 agents; 1 seed,gamma 0.98; entropy 0.1; known-reward critic.,6,0.130971
+outputs/check_g095,Discount tuning check,240 episodes; 12 agents; 1 seed,gamma 0.95; entropy 0.1; known-reward critic.,6,0.130871
+outputs/check_g090,Discount tuning check,240 episodes; 12 agents; 1 seed,gamma 0.90; entropy 0.1; known-reward critic.,6,0.130985
+outputs/smoke,Pipeline / mechanics check,6 episodes; 12 agents; 2 test traces of 200 tasks,Do not use as converged performance evidence.,102,4.156921
+outputs/gpu_benchmark,Legacy GPU timing experiment,10 episodes; LRU/tight; 1 seed; 8 test traces,Different source / simulator / data format; assess separately.,110,49.727672
+outputs/results_review,This generated review,"PDF, XLSX, CSV tables, charts, source hashes",Derived from saved outputs; no new model evaluations.,0,0.0

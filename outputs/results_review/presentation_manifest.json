@@ -1,0 +1,99 @@
+{
+  "presentation_pdf": "outputs/results_review/CHES_project_presentation.pdf",
+  "date": "2026-11-21",
+  "pages": 3,
+  "early_training_view": {
+    "axis_episode_limit": 100,
+    "observed_validation_episodes": [
+      0,
+      40,
+      80
+    ],
+    "full_training_episodes": 800,
+    "test_checkpoints_selected_from": "full 800-episode runs"
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "png": "outputs/results_review/presentation_figures/01_project_workflow.png",
+      "pdf": "outputs/results_review/presentation_figures/01_project_workflow.pdf",
+      "meaning_and_importance": "CNN + GRU learns node placement under a fixed eviction rule; this makes disk capacity part of scheduling.",
+      "calculation_note": "SAC = soft actor-critic; the actor selects a node, while the simulator applies the configured eviction policy.",
+      "related_original_figure": "New diagram derived from agent.py, env.py and run.py",
+      "original_repository_figure": null,
+      "original_repository_note": "None \u2014 new workflow diagram",
+      "remote_presence": "Not verified",
+      "data_sources": "agent.py; env.py; run.py; outputs/run/config.json"
+    },
+    {
+      "figure": 2,
+      "png": "outputs/results_review/presentation_figures/02_early_learning_100.png",
+      "pdf": "outputs/results_review/presentation_figures/02_early_learning_100.pdf",
+      "meaning_and_importance": "Early learning (0\u2013100 episodes) reveals the initial latency drop; this window does not establish long-term convergence.",
+      "calculation_note": "Validation RL / greedy; actual points: 0, 40, 80; mean of 4 policies \u00d7 3 seeds; band = seed SD; full training: 800 episodes.",
+      "related_original_figure": "outputs/run/figures/convergence_vs_greedy.png",
+      "original_repository_figure": "outputs/run/figures/convergence_vs_greedy.png",
+      "original_repository_note": "Full 800-episode view; per-policy curves",
+      "remote_presence": "Not verified",
+      "data_sources": "outputs/run/validation.csv; outputs/run/validation_baselines.csv"
+    },
+    {
+      "figure": 3,
+      "png": "outputs/results_review/presentation_figures/03_latency_all_baselines.png",
+      "pdf": "outputs/results_review/presentation_figures/03_latency_all_baselines.pdf",
+      "meaning_and_importance": "Selected checkpoints cut test latency by 3.89% / 5.24% / 0.25% vs greedy on tight / medium / large disks; large is a practical tie.",
+      "calculation_note": "Latency = max(upload, image-ready wait) + compute; rejections use allowance + 5 slots; average includes all tasks.",
+      "related_original_figure": "outputs/run/figures/results.png",
+      "original_repository_figure": "outputs/run/figures/results.png",
+      "original_repository_note": "Detailed results by policy",
+      "remote_presence": "Not verified",
+      "data_sources": "outputs/run/results.csv; env.py"
+    },
+    {
+      "figure": 4,
+      "png": "outputs/results_review/presentation_figures/04_improvement_by_configuration.png",
+      "pdf": "outputs/results_review/presentation_figures/04_improvement_by_configuration.pdf",
+      "meaning_and_importance": "Medium/FIFO gives the largest latency reduction (7.52%); matched on-time gains show whether deadlines also improve.",
+      "calculation_note": "Reduction = 100 \u00d7 (greedy \u2212 RL) / greedy latency; on-time gain (pp) = 100 \u00d7 (RL \u2212 greedy deadline-success fraction).",
+      "related_original_figure": "outputs/run/figures/improvement_vs_greedy.png",
+      "original_repository_figure": "outputs/run/figures/improvement_vs_greedy.png",
+      "original_repository_note": "Same matched comparisons",
+      "remote_presence": "Not verified",
+      "data_sources": "outputs/run/results.csv; outputs/results_review/rl_vs_greedy.csv"
+    },
+    {
+      "figure": 5,
+      "png": "outputs/results_review/presentation_figures/05_cache_and_evictions.png",
+      "pdf": "outputs/results_review/presentation_figures/05_cache_and_evictions.pdf",
+      "meaning_and_importance": "RL evicts 11.56% fewer images on tight disks and 18.34% on medium disks; higher hit rates are consistent with better placement.",
+      "calculation_note": "Evictions count removed images, not requests; hit rate counts ready-image hits / all tasks; large disks cause zero evictions.",
+      "related_original_figure": "outputs/run/figures/eviction_pressure.png",
+      "original_repository_figure": "outputs/run/figures/eviction_pressure.png",
+      "original_repository_note": "Curves for individual policies",
+      "remote_presence": "Not verified",
+      "data_sources": "outputs/run/results.csv"
+    },
+    {
+      "figure": 6,
+      "png": "outputs/results_review/presentation_figures/06_latency_uncertainty.png",
+      "pdf": "outputs/results_review/presentation_figures/06_latency_uncertainty.pdf",
+      "meaning_and_importance": "Only 5/8 constrained-disk intervals are wholly positive; large-disk gains remain uncertain, so avoid claiming a universal RL win.",
+      "calculation_note": "Bars = pointwise 95% intervals from 20,000 paired seed/trace bootstrap draws; 16 traces, 3 seeds, one fixed world.",
+      "related_original_figure": "outputs/results_review/charts/uncertainty_intervals.png",
+      "original_repository_figure": null,
+      "original_repository_note": "None \u2014 new bootstrap uncertainty analysis",
+      "remote_presence": "Not verified",
+      "data_sources": "outputs/results_review/rl_vs_greedy.csv"
+    }
+  ],
+  "input_sha256": {
+    "outputs/run/results.csv": "766c32bb765c36558bf513c5bb1a2d83a387b8d0b45d2d11af03e6b7d0889602",
+    "outputs/run/validation.csv": "587a3b7b4984ab5b4b8ae12ddee19fd7873f7e6970803477e5b812b47f15e198",
+    "outputs/run/validation_baselines.csv": "98be5d6e6e39eaa40e07bdafebbc341507107ec601c9f23d099f9f1b4a32e1f3",
+    "outputs/run/config.json": "4b1123fc99aa3d551042236f0ecaa61bea9af39fa653c89839107feaa035290a",
+    "outputs/results_review/rl_vs_greedy.csv": "b504fd44ebb8284ea053e189deae4a0229915bd53f3c2185491c8fff8c027f7e",
+    "agent.py": "246db8a4762753d2180f5ee94a83662862aa4d78fb7c253281a3a734e6f616c1",
+    "env.py": "d072787a08e32c1ac87534568213bd93d2a58f208f8c3d142ba3352c225d8ee9",
+    "run.py": "2a93f8d9630e5b2ff9b452d4bf94d95b890e5f436c8452c4ba83927aedc8c83d"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "review_date": "18 November 2026",
+  "main_test_rows": 1536,
+  "main_agent_rows": 576,
+  "policies": [
+    "LRU",
+    "LFU",
+    "FIFO",
+    "GDSF"
+  ],
+  "disks": [
+    "tight",
+    "medium",
+    "large"
+  ],
+  "test_traces": 16,
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "bootstrap_draws": 20000,
+  "bootstrap_rng_seed": 20261118,
+  "bootstrap_method": "paired crossed resampling of seeds and traces; percentile 95%; pointwise",
+  "headline_disk_comparisons": [
+    {
+      "disk": "tight",
+      "baseline": "Greedy_latency",
+      "agent_latency": 2.2137664798647165,
+      "baseline_latency": 2.3034096397459507,
+      "latency_reduction_pct": 3.8917593438187206,
+      "ontime_gain_pp": 1.0403648639718655,
+      "hit_gain_pp": 2.7328123804181814,
+      "eviction_reduction_pct": 11.555847870796669,
+      "traffic_reduction_pct": 9.982281882615796
+    },
+    {
+      "disk": "medium",
+      "baseline": "Greedy_latency",
+      "agent_latency": 1.3809070105974872,
+      "baseline_latency": 1.4573127152398229,
+      "latency_reduction_pct": 5.2429175868243165,
+      "ontime_gain_pp": 1.1322921141982079,
+      "hit_gain_pp": 1.229166705161333,
+      "eviction_reduction_pct": 18.336507936507942,
+      "traffic_reduction_pct": 12.851519058951448
+    },
+    {
+      "disk": "large",
+      "baseline": "Greedy_latency",
+      "agent_latency": 1.1637757041802008,
+      "baseline_latency": 1.1667232438921928,
+      "latency_reduction_pct": 0.25263400960102733,
+      "ontime_gain_pp": 0.3273429349064827,
+      "hit_gain_pp": 0.0492191252609131,
+      "eviction_reduction_pct": null,
+      "traffic_reduction_pct": 6.780271624484365
+    }
+  ],
+  "constrained_positive_intervals": 5,
+  "below_greedy_at_validation_episode_80": 22,
+  "pdf_pages": 24,
+  "workbook_sheets": 25,
+  "source_files": 190,
+  "validation_checks": "passed",
+  "reward_identity_max_error": 2.9802322387695312e-06
+}

@@ -1,0 +1,14 @@
+claim_or_check,assessment,evidence
+Main results completeness,Verified,"1,536 unique rows: 576 agent rows and 192 per baseline; all 12 configurations covered."
+Saved summary consistency,Verified,Recomputed means match outputs/run/summary.json (floating-point tolerance).
+RL beats every heuristic in 12 configurations,Supported for means,All 60 configuration/baseline mean-latency comparisons favor RL; this does not imply all seeds or traces win.
+All 36 agents beat greedy within ~80 episodes,Overstated,"At the saved 80-episode validation point, 22/36 are below greedy; all 12 large-disk agents are above it. Validation is sampled every 40 episodes."
+Large-disk advantage,Qualify,Only 0.10-0.50% mean reduction by policy; all four crossed latency intervals include zero.
+Tight/medium gains are certain in every policy,Not established,5/8 constrained-disk crossed intervals are wholly positive; tight LRU/LFU and medium GDSF include zero.
+Heuristics collapse as disks shrink,Overgeneralized,Greedy_resources latency rises from tight 4.44 to medium 6.81; Random latency is largest on large disks. Disk effects are non-monotonic.
+Higher hit rate implies better scheduling,Contradicted as a general rule,Image_priority has higher hit rate than RL on tight/medium disks yet much worse latency and on-time performance.
+RL evicts 10-23% fewer images,Supported with rounding,Same-policy tight/medium reductions are 10.00-23.65%; large disk has no evictions for either method.
+LRU replay represents average improvement,Does not represent all seeds/traces,Trace-0 seed-0 is an illustration; the aggregate uses 16 traces and 3 seeds. Replay values are rounded.
+Reproduce saved main evaluation immediately,Artifacts missing,Main data directory and models.pkl are absent in this checkout. CSV analysis is reproducible; checkpoint inference cannot be rerun from saved files alone.
+Legacy evaluation episodes=400,Metadata caveat,"Evaluation manifest contains a 400-episode CLI default; training manifest and CSV show 10 actual episodes, selected checkpoint episode 10."
+Paired main reward identity,Verified,latency + 5*reward is constant by trace across methods/configurations within 3e-06 slots.

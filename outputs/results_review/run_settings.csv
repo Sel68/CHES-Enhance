@@ -1,0 +1,8 @@
+run,gamma,entropy_ratio,critic,seeds,agents,requested_episodes,observed_training_episodes,last_validation_episode,test_csv_present,train_traces,validation_traces,test_traces,tasks_per_trace,models_present
+run,0.9,0.1,known reward,"0,1,2",36,800,800,800,True,256,8,16,2000,False
+run_v1_ent0.3,0.98,0.3,not recorded; older plain critic inferred,"0,1,2",36,800,288,280,False,256,8,16,2000,False
+check_ent0.1,0.98,0.1,not recorded; older plain critic inferred,0,12,240,240,240,False,256,8,16,2000,False
+check_decomp,0.98,0.1,known reward,0,12,240,240,240,False,256,8,16,2000,False
+check_g095,0.95,0.1,known reward,0,12,240,240,240,False,256,8,16,2000,False
+check_g090,0.9,0.1,known reward,0,12,240,240,240,False,256,8,16,2000,False
+smoke,0.9,0.1,known reward,0,12,6,6,6,True,4,2,2,200,False
