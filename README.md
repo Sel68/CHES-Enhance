@@ -13,7 +13,13 @@ agent.py     CNN-GRU actor + twin critics, masked discrete SAC, on-device replay
 run.py       CLI: data | train | evaluate | plot | smoke   (progress + ETA printed every iteration)
 plots.py     convergence, training dynamics, test results, eviction pressure, improvement heat-map
 viz.py       animation from replay JSON only: MP4 (GIF fallback) + self-contained HTML player
+inference.py local HTTP server for the Inference Studio (recorded replay + live JAX inference)
+studio_data.py reproducible small demo-workload generator for the Inference Studio
+studio/      static frontend assets for the Inference Studio (HTML/CSS/JS)
+analysis/    saved-result audit and figure scripts (`review_results.py`, `brief_results.py`, `presentation_results.py`)
 test_core.py simulator invariants (capacity, pinning, eviction order vs. reference, type constraints)
+test_inference.py / test_studio_data.py  Inference Studio and demo-data tests
+code available/  original authors' PyTorch reference code (kept untouched)
 ```
 
 ## Quick start
@@ -294,6 +300,38 @@ Findings:
 
 The first full run with the paper's γ = 0.98 is kept in `outputs/run_v1_ent0.3` (stopped at 288
 episodes) and the 240-episode single-seed checks in `outputs/check_*`, for the comparison above.
+
+## Reproducing saved-result analysis
+
+No training or GPU is needed to verify all tables, confidence intervals, and audit summaries from the tracked CSVs:
+
+```bash
+python3 analysis/review_results.py
+JAX_PLATFORMS=cpu python3 -m pytest -q test_core.py test_inference.py test_studio_data.py
+```
+
+## Raw results (CSV)
+
+All experimental CSV logs used in the report are committed under `outputs/`:
+
+| Path | Contents |
+|---|---|
+| `outputs/run/results.csv` | Held-out test metrics: 1,536 rows (36 agents × 16 traces + 5 heuristics × 12 configs × 16 traces) |
+| `outputs/run/training.csv` | Training curves across 100 iterations × 36 agents (3,600 rows) |
+| `outputs/run/validation.csv` | Validation checkpoints every 40 episodes (plus episode 0) × 36 agents (756 rows) |
+| `outputs/run/validation_baselines.csv` | Heuristic baselines evaluated on the 8 validation traces |
+| `outputs/run_v1_ent0.3/*.csv` | Earlier stopped 3-seed run (`γ = 0.98`, entropy ratio `0.3`, 288 episodes; no test CSV) |
+| `outputs/check_{ent0.1,decomp,g095,g090}/*.csv` | Single-seed 240-episode stability-ablation runs |
+| `outputs/smoke/*.csv` | Short CPU end-to-end pipeline smoke test |
+| `outputs/gpu_benchmark/` | Earlier Python/PyTorch GPU timing benchmark (separate simulator/format; assessed separately) |
+| `outputs/results_review/*.csv` | Recomputed summaries, paired trace comparisons, bootstrap CIs, and evidence audit tables |
+
+`outputs/run/models.pkl` (trained checkpoints) and raw `.npz` trace files are Git-ignored and excluded from this repository. Run `python run.py data --data data` to regenerate the train/validation/test traces deterministically from seed `2026`.
+
+## Release and citation
+
+Release tag **`v1.0`** corresponds to the code, CSV results, and replay logs referenced in the project report:
+`https://github.com/sel68/CHES-Enhance/releases/tag/v1.0`.
 
 ## Limitations
 
